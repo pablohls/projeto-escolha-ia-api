@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "project-escolha-ia"
+version = "0.1.0"
+description = ""
+authors = ["Pablo Henrique <pablo.henrique_s@hotmail.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.10"
+fastapi = ">=0.116.1,<0.117.0"
+uvicorn = ">=0.35.0,<0.36.0"
+numpy = ">=1.26.0,<2.0.0"
+scikit-learn = "~1.6.1"
+joblib = ">=1.5.2,<2.0.0"
+pydantic = ">=2.11.9,<3.0.0"
+pydantic-settings = ">=2.10.1,<3.0.0"
+pandas = "^2.3.3"
+xgboost = "^3.1.1"
+imbalanced-learn = "^0.14.0"
+
+[tool.poetry.group.dev.dependencies]
+requests = "^2.32.5"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

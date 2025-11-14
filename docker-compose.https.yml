@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vertere_api
+    restart: unless-stopped
+    command: sh -c "uvicorn backend.main:api --host 0.0.0.0 --workers 4 --log-level info"
+    environment:
+      - CORS_ORIGINS=["https://escolha-ia-app-dev.web.app","https://escolha-ia-app-dev.firebaseapp.com"]
+      - CORS_ORIGIN_REGEX=^https?://(localhost|127\.0\.0\.1)(:\d+)?$
+    volumes:
+      - ./ml_models:/app/ml_models
+    # Expõe apenas internamente para o nginx
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - vertere_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: vertere_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      # Certificados Let's Encrypt (serão criados pelo Certbot no host)
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/lib/letsencrypt:/var/lib/letsencrypt:ro
+    depends_on:
+      - api
+    networks:
+      - vertere_network
+
+networks:
+  vertere_network:
+    driver: bridge

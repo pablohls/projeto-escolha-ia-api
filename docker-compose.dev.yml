@@ -1,0 +1,21 @@
+# Configuração para ambiente de DESENVOLVIMENTO
+# Uso: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  api:
+    # Monta volumes para hot reload
+    volumes:
+      - ./backend:/app/backend
+      - ./ml_models:/app/ml_models
+    
+    # Comando com reload automático
+    command: sh -c "uvicorn backend.main:api --host 0.0.0.0 --reload --log-level debug"
+    
+    # Variáveis de ambiente específicas de desenvolvimento
+    environment:
+      - ENV=development
+      - DEBUG=true
+      - LOG_LEVEL=debug
+    
+    # Não reinicia automaticamente em dev (para facilitar debugging)
+    restart: "no"

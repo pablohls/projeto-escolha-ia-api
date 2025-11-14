@@ -1,0 +1,15 @@
+# Configuração base do Docker Compose
+# Este arquivo contém as configurações comuns a todos os ambientes
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: escolha-ia-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    restart: unless-stopped

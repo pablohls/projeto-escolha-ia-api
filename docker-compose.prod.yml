@@ -1,0 +1,34 @@
+# Configuração para ambiente de PRODUÇÃO (AWS EC2)
+# Uso: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  api:
+    # Comando otimizado para produção com múltiplos workers
+    command: sh -c "uvicorn backend.main:api --host 0.0.0.0 --workers 4 --log-level info"
+    
+    # Variáveis de ambiente específicas de produção
+    environment:
+      - ENV=production
+      - DEBUG=false
+      - LOG_LEVEL=info
+    
+    # Política de reinicialização para produção
+    restart: always
+    
+    # Limites de recursos (ajuste conforme sua EC2)
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 512M
+    
+    # Health check para garantir que o container está saudável
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
