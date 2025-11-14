@@ -227,14 +227,12 @@ poetry run pytest
 
 ## 📞 Suporte
 
-- **Email**: pablo.henrique_s@hotmail.com
+- **Arthur Steckelberg**: https://www.linkedin.com/in/arthur-steckelberg/
+- **Illana de Miranda**: 
+- **Marcelo walczak**: www.linkedin.com/in/marcelo-walczak-7165b145
+- **Pablo Lemes**: https://www.linkedin.com/in/pablo-henrique-47022b57/
+
 - **Documentação**: [docs/README.md](./docs/README.md)
-
-## 📄 Licença
-
-[Especificar licença]
-
----
 
 **Para novos desenvolvedores**: Comece lendo o [Guia de Onboarding](./docs/ONBOARDING.md)
 
